@@ -2,39 +2,25 @@ package br.com.map.vendas;
 
 public class ServicoPedido {
 
-    public void processarPedido(Pedido pedido, String formaPagamento) {
+    private final ServicoDesconto servicoDesconto = new ServicoDesconto();
+    private final ServicoPagamento servicoPagamento = new ServicoPagamento();
+    private final RepositorioPedido repositorioPedido = new RepositorioPedido();
+    private final ServicoNotificacao servicoNotificacao = new ServicoNotificacao();
 
+    public void processarPedido(Pedido pedido, String formaPagamento) {
         double total = pedido.calcularTotal();
 
-        if (total > 500) {
-            total -= total * 0.1;
-        }
+        total = servicoDesconto.aplicarDesconto(total);
 
         System.out.println("Cliente: "
                 + pedido.getCliente().getNome());
 
         System.out.println("Total: " + total);
 
-        if (formaPagamento.equals("PIX")) {
+        servicoPagamento.processarPagamento(formaPagamento);
 
-            System.out.println("Pagamento PIX");
+        repositorioPedido.salvar(pedido);
 
-        } else if (formaPagamento.equals("CARTAO")) {
-
-            System.out.println("Pagamento CARTÃO");
-
-        } else if (formaPagamento.equals("DINHEIRO")) {
-
-            System.out.println("Pagamento DINHEIRO");
-
-        } else {
-
-            throw new RuntimeException(
-                    "Forma de pagamento inválida");
-        }
-
-        System.out.println("Salvando pedido...");
-
-        System.out.println("Enviando confirmação...");
+        servicoNotificacao.enviarConfirmacao(pedido);
     }
 }
