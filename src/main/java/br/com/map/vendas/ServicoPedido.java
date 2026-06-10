@@ -4,12 +4,7 @@ public class ServicoPedido {
 
     public void processarPedido(Pedido pedido, String formaPagamento) {
 
-        double total = 0;
-
-        for (ItemPedido item : pedido.getItens()) {
-            total += item.getProduto().getPreco()
-                    * item.getQuantidade();
-        }
+        double total = pedido.calcularTotal();
 
         if (total > 500) {
             total -= total * 0.1;
