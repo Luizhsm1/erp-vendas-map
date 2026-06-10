@@ -30,9 +30,6 @@ public class Aplicacao {
         ServicoPedido servico =
                 new ServicoPedido();
 
-        servico.processarPedido(
-                pedido,
-                "PIX"
-        );
+        servico.processarPedido(pedido, new PagamentoPix());
     }
 }

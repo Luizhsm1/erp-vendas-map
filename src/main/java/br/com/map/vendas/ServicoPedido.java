@@ -7,7 +7,7 @@ public class ServicoPedido {
     private final RepositorioPedido repositorioPedido = new RepositorioPedido();
     private final ServicoNotificacao servicoNotificacao = new ServicoNotificacao();
 
-    public void processarPedido(Pedido pedido, String formaPagamento) {
+    public void processarPedido(Pedido pedido, MetodoPagamento metodoPagamento) {
         double total = pedido.calcularTotal();
 
         total = servicoDesconto.aplicarDesconto(total);
@@ -17,7 +17,7 @@ public class ServicoPedido {
 
         System.out.println("Total: " + total);
 
-        servicoPagamento.processarPagamento(formaPagamento);
+        servicoPagamento.processarPagamento(metodoPagamento);
 
         repositorioPedido.salvar(pedido);
 
