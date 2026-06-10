@@ -21,14 +21,15 @@ public class Aplicacao {
         Cliente cliente =
                 new Cliente("Luiz");
 
-        Pedido pedido =
-                new Pedido(
-                        cliente,
-                        List.of(item1, item2)
-                );
+        Pedido pedido = new Pedido(cliente, List.of(item1, item2));
 
-        ServicoPedido servico =
-                new ServicoPedido();
+       ServicoPedido servico = 
+                new ServicoPedido(
+                new ServicoDesconto(),
+                new ServicoPagamento(),
+                new RepositorioPedidoMemoria(),
+                new NotificacaoEmail()
+        );
 
         servico.processarPedido(pedido, new PagamentoPix());
     }
